@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>网站正在建设中</title>
+<style>
+:root{--bg:#0f1117;--card:#1a1d27;--line:#2a2f3d;--tx:#e8eaf0;--mut:#9aa0b0;--acc:#7aa2ff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--tx);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;display:flex;align-items:center;justify-content:center;padding:24px}
+.wrap{max-width:560px;width:100%;text-align:center}
+.mark{width:56px;height:56px;border:1px solid var(--acc);border-radius:16px;margin:0 auto 22px;display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--acc)}
+h1{font-size:26px;font-weight:600;margin:0 0 10px;letter-spacing:.5px}
+p{color:var(--mut);font-size:14px;line-height:1.7;margin:0 0 28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;text-align:left;margin-bottom:20px}
+.card h2{font-size:14px;font-weight:600;margin:0 0 12px;color:var(--tx)}
+.row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
+.row:last-child{border-bottom:none}
+.row span:first-child{color:var(--mut)}
+.row span:last-child{color:var(--acc);font-family:monospace;word-break:break-all}
+code{background:#0b0d12;border:1px solid var(--line);border-radius:5px;padding:2px 6px;color:#7fd1ff;font-size:12px}
+.hint{color:var(--mut);font-size:12px;line-height:1.8}
+.footer{margin-top:26px;color:#5c6272;font-size:11px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="mark">◈</div>
+  <h1>网站正在建设中</h1>
+  <p>这里将展示我们正在打造的网站。<br>完成后会自动切换到正式页面。</p>
+
+  <div class="card">
+    <h2>接入点（接口）</h2>
+    <div class="row"><span>状态</span><span id="st">占位页 · 等待接入</span></div>
+    <div class="row"><span>目标网址</span><span id="target">未设置</span></div>
+    <div class="row"><span>配置文件</span><span>site.config.json</span></div>
+  </div>
+
+  <div class="hint">
+    将来接入：编辑仓库里的 <code>site.config.json</code>，把 <code>targetUrl</code> 填成正式网站地址并提交，<br>本页会自动跳转到新网站，无需改动其他文件。
+  </div>
+  <div class="footer">Powered by GitHub Pages</div>
+</div>
+
+<script>
+fetch('site.config.json',{cache:'no-store'})
+  .then(r=>r.json())
+  .then(cfg=>{
+    if(cfg.targetUrl && cfg.targetUrl.trim()){
+      document.getElementById('target').textContent=cfg.targetUrl;
+      document.getElementById('st').textContent='已接入 · 正在跳转';
+      setTimeout(()=>location.replace(cfg.targetUrl),1200);
+    }
+  })
+  .catch(()=>{});
+</script>
+</body>
+</html>
